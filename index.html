@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecosistema Interactivo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+        section {
+            padding: 20px;
+        }
+        .card {
+            background: #1f1f1f;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #333333;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #256f3e;
+        }
+        #info {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ecosistema Interactivo</h1>
+    </header><section>
+    <div class="card">
+        <h2>¿Qué es un ecosistema?</h2>
+        <p>Un ecosistema es una unidad natural formada por la interacción de los seres vivos (componentes bióticos) y los elementos no vivos (componentes abióticos) en un espacio determinado. Cada ser vivo cumple un papel fundamental dentro del equilibrio ecológico.</p>
+        <p>Los ecosistemas pueden variar en tamaño: desde una pequeña charca hasta un enorme bosque o incluso todo el planeta Tierra, conocido como biosfera.</p>
+    </div>
+
+    <div class="card">
+        <h2>Componentes del ecosistema</h2>
+        <p>Los componentes del ecosistema se dividen en dos categorías principales: bióticos y abióticos. Juntos permiten el funcionamiento de los ciclos naturales y el flujo de energía.</p>
+        <ul>
+            <li><strong>Productores (plantas):</strong> Organismos capaces de crear su propio alimento mediante fotosíntesis. Son la base de cualquier cadena alimenticia.</li>
+            <li><strong>Consumidores:</strong> Obtienen energía alimentándose de otros organismos. Se clasifican en herbívoros, carnívoros, omnívoros y desintegradores.</li>
+            <li><strong>Descomponedores:</strong> Transforman restos orgánicos en nutrientes para el suelo. Son esenciales para reciclar materia.</li>
+            <li><strong>Factores abióticos:</strong> Elementos no vivos como agua, luz solar, clima, temperatura, minerales del suelo y el aire.</li>
+        </ul>
+        <p>La interacción entre estos componentes garantiza el equilibrio ecológico y el mantenimiento de la vida.</p>
+    </div>
+
+    
+        <div class="card">
+        <h2>Gráfica de Componentes del Ecosistema</h2>
+        <canvas id="grafica1"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Gráfica de Factores Abióticos</h2>
+        <canvas id="grafica2"></canvas>
+    </div>
+</section>
+
+<script>
+    function datoCurioso() {
+        const datos = [
+            "Los bosques producen más del 40% del oxígeno del planeta.",
+            "Un solo árbol puede dar hogar a más de 500 especies diferentes.",
+            "Los arrecifes de coral son uno de los ecosistemas más diversos del mundo.",
+            "Las abejas son esenciales para el 70% de los cultivos que consumimos."
+        ];
+        const random = Math.floor(Math.random() * datos.length);
+        document.getElementById("curioso").textContent = datos[random];
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    function mostrarInfo() {
+        const info = document.getElementById("info");
+        info.style.display = info.style.display === "none" ? "block" : "none";
+    }
+
+    function datoCurioso() {
+        const datos = [
+            "Los bosques producen más del 40% del oxígeno del planeta.",
+            "Un solo árbol puede dar hogar a más de 500 especies diferentes.",
+            "Los arrecifes de coral son uno de los ecosistemas más diversos del mundo.",
+            "Las abejas son esenciales para el 70% de los cultivos que consumimos."
+        ];
+        const random = Math.floor(Math.random() * datos.length);
+        document.getElementById("curioso").textContent = datos[random];
+    }
+
+    // Gráfica 1: Componentes del ecosistema
+    new Chart(document.getElementById('grafica1'), {
+        type: 'bar',
+        data: {
+            labels: ['Productores', 'Consumidores', 'Descomponedores'],
+            datasets: [{
+                label: 'Cantidad aproximada',
+                data: [40, 30, 15],
+                borderWidth: 1
+            }]
+        }
+    });
+
+    // Gráfica 2: Factores abióticos
+    new Chart(document.getElementById('grafica2'), {
+        type: 'pie',
+        data: {
+            labels: ['Agua', 'Luz solar', 'Suelo', 'Temperatura'],
+            datasets: [{
+                data: [50, 20, 20, 10]
+            }]
+        }
+    });
+</script>
+
+<!-- Nuevas Secciones -->
+<section>
+    <div class="card">
+        <h2>Ciclo del Agua</h2>
+        <p>El ciclo del agua es un proceso continuo mediante el cual el agua circula entre los océanos, la atmósfera y la superficie terrestre. Este ciclo es vital para la vida, ya que distribuye el agua necesaria para plantas, animales y humanos.</p>
+        <ul>
+            <li><strong>Evaporación:</strong> El agua se transforma en vapor por el calor del sol.</li>
+            <li><strong>Condensación:</strong> El vapor sube y se convierte en gotas formando nubes.</li>
+            <li><strong>Precipitación:</strong> El agua cae nuevamente a la Tierra en forma de lluvia, nieve o granizo.</li>
+            <li><strong>Filtración:</strong> Parte del agua se infiltra en el suelo formando ríos subterráneos.</li>
+        </ul>
+        <canvas id="graficaAgua"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Clasificación de Ecosistemas</h2>
+        <p>Los ecosistemas se clasifican según su ubicación geográfica, clima y tipo de organismos que habitan en ellos.</p>
+        <ul>
+            <li><strong>Terrestres:</strong> Incluyen bosques, selvas, sabanas, desiertos, tundras y montañas. Su temperatura y humedad varían según la región.</li>
+            <li><strong>Acuáticos:</strong> Se dividen en agua dulce (ríos, lagos, lagunas) y agua salada (mares y océanos). Son los ecosistemas más extensos del planeta.</li>
+            <li><strong>Mixtos:</strong> Como manglares y humedales, donde interactúan elementos acuáticos y terrestres.</li>
+        </ul>
+        <p>Cada tipo de ecosistema tiene características únicas que determinan qué especies pueden habitar en él.</p>
+        <canvas id="graficaClasificacion"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Biomas</h2>
+        <p>Los biomas son grandes regiones ecológicas caracterizadas por un clima específico, flora y fauna propias. Cada bioma incluye múltiples ecosistemas con condiciones similares.</p>
+        <ul>
+            <li><strong>Selva tropical:</strong> Alta biodiversidad, clima cálido húmedo y abundante vegetación.</li>
+            <li><strong>Desierto:</strong> Clima seco, grandes variaciones de temperatura y poca vida vegetal.</li>
+            <li><strong>Tundra:</strong> Presente en zonas frías; suelo con permafrost y vegetación baja.</li>
+            <li><strong>Taiga:</strong> Bosques fríos de coníferas, clima templado-frío.</li>
+            <li><strong>Pradera:</strong> Dominada por pastizales, clima templado y suelos fértiles.</li>
+        </ul>
+        <p>Los biomas influyen directamente en la forma de vida de las especies y en la adaptación de los seres vivos.</p>
+        <canvas id="graficaBiomas"></canvas>
+    </div>
+</section>
+
+<script>
+    // Gráfica ciclo del agua
+    new Chart(document.getElementById('graficaAgua'), {
+        type: 'pie',
+        data: {
+            labels: ['Evaporación', 'Condensación', 'Precipitación', 'Filtración'],
+            datasets: [{ data: [25, 25, 30, 20] }]
+        }
+    });
+
+    // Gráfica clasificación de ecosistemas
+    new Chart(document.getElementById('graficaClasificacion'), {
+        type: 'bar',
+        data: {
+            labels: ['Terrestres', 'Acuáticos', 'Mixtos'],
+            datasets: [{ data: [40, 35, 25], borderWidth: 1 }]
+        }
+    });
+
+    // Gráfica biomas
+    new Chart(document.getElementById('graficaBiomas'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Selva', 'Desierto', 'Tundra', 'Taiga', 'Pradera'],
+            datasets: [{ data: [30, 15, 10, 20, 25] }]
+        }
+    });
+</script>
+
+</body>
+</html>
